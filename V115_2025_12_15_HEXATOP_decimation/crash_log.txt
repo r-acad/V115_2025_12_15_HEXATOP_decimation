@@ -1,0 +1,1114 @@
+Fatal Error at 2025-12-05T11:53:51.532
+InterruptException:
+Stacktrace:
+  [1] try_yieldto(undo::typeof(Base.ensure_rescheduled))
+    @ Base .\task.jl:958
+  [2] wait()
+    @ Base .\task.jl:1022
+  [3] yield()
+    @ Base .\task.jl:902
+  [4] spinning_synchronization(f::typeof(CUDA.isdone), obj::CUDA.CuStream)
+    @ CUDA C:\Users\USUARIO\.julia\packages\CUDA\wPaDI\lib\cudadrv\synchronization.jl:90
+  [5] synchronize(stream::CUDA.CuStream; blocking::Bool, spin::Bool)
+    @ CUDA C:\Users\USUARIO\.julia\packages\CUDA\wPaDI\lib\cudadrv\synchronization.jl:196
+  [6] synchronize
+    @ C:\Users\USUARIO\.julia\packages\CUDA\wPaDI\lib\cudadrv\synchronization.jl:194 [inlined]
+  [7] synchronize
+    @ C:\Users\USUARIO\.julia\packages\CUDA\wPaDI\src\memory.jl:527 [inlined]
+  [8] getindex(gpu::CUDA.CuRefValue{Float32})
+    @ CUDA C:\Users\USUARIO\.julia\packages\CUDA\wPaDI\src\refpointer.jl:78
+  [9] dot
+    @ C:\Users\USUARIO\.julia\packages\CUDA\wPaDI\lib\cublas\wrappers.jl:185 [inlined]
+ [10] dot(x::CUDA.CuArray{Float32, 1, CUDA.DeviceMemory}, y::CUDA.CuArray{Float32, 1, CUDA.DeviceMemory})
+    @ CUDA.CUBLAS C:\Users\USUARIO\.julia\packages\CUDA\wPaDI\lib\cublas\linalg.jl:29
+ [11] gpu_matrix_free_cg_solve(nodes::Matrix{Float32}, elements::Matrix{Int64}, E::Float32, nu::Float32, bc_indicator::Matrix{Float32}, f::Vector{Float32}, density::Vector{Float32}; max_iter::Int64, tol::Float32, shift_factor::Float32, min_stiffness_threshold::Float32, config::Dict{Any, Any})
+    @ Main.HEXA.GPUSolver c:\2025_12_04_HEXAS_TOPO_MATRIX_FREE_PACKAGE\src\Solvers\GPUSolver.jl:293
+ [12] gpu_matrix_free_cg_solve
+    @ c:\2025_12_04_HEXAS_TOPO_MATRIX_FREE_PACKAGE\src\Solvers\GPUSolver.jl:172 [inlined]
+ [13] #solve_system_gpu#2
+    @ c:\2025_12_04_HEXAS_TOPO_MATRIX_FREE_PACKAGE\src\Solvers\GPUSolver.jl:347 [inlined]
+ [14] solve_system_gpu
+    @ c:\2025_12_04_HEXAS_TOPO_MATRIX_FREE_PACKAGE\src\Solvers\GPUSolver.jl:332 [inlined]
+ [15] #solve_system_iterative#1
+    @ c:\2025_12_04_HEXAS_TOPO_MATRIX_FREE_PACKAGE\src\Solvers\IterativeSolver.jl:41 [inlined]
+ [16] solve_system(nodes::Matrix{Float32}, elements::Matrix{Int64}, E::Float32, nu::Float32, bc_indicator::Matrix{Float32}, F::Vector{Float32}; density::Vector{Float32}, config::Dict{Any, Any}, min_stiffness_threshold::Float32, prune_voids::Bool)
+    @ Main.HEXA.Solver c:\2025_12_04_HEXAS_TOPO_MATRIX_FREE_PACKAGE\src\Solvers\Solver.jl:112
+ [17] _run_safe(config_file::String)
+    @ Main.HEXA c:\2025_12_04_HEXAS_TOPO_MATRIX_FREE_PACKAGE\src\Main.jl:252
+ [18] run_main(config_file::String)
+    @ Main.HEXA c:\2025_12_04_HEXAS_TOPO_MATRIX_FREE_PACKAGE\src\Main.jl:78
+ [19] top-level scope
+    @ c:\2025_12_04_HEXAS_TOPO_MATRIX_FREE_PACKAGE\src\Main.jl:341
+ [20] eval
+    @ .\boot.jl:430 [inlined]
+ [21] include_string(mapexpr::typeof(identity), mod::Module, code::String, filename::String)
+    @ Base .\loading.jl:2643
+ [22] include_string(m::Module, txt::String, fname::String)
+    @ Base .\loading.jl:2653
+ [23] invokelatest(::Any, ::Any, ::Vararg{Any}; kwargs::@Kwargs{})
+    @ Base .\essentials.jl:1055
+ [24] invokelatest(::Any, ::Any, ::Vararg{Any})
+    @ Base .\essentials.jl:1052
+ [25] inlineeval(m::Module, code::String, code_line::Int64, code_column::Int64, file::String; softscope::Bool)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:271
+ [26] (::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:181
+ [27] withpath(f::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, path::String)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:278
+ [28] (::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:179
+ [29] hideprompt(f::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:38
+ [30] #67
+    @ c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:150 [inlined]
+ [31] with_logstate(f::VSCodeServer.var"#67#72"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, logstate::Base.CoreLogging.LogState)
+    @ Base.CoreLogging .\logging\logging.jl:522
+ [32] with_logger
+    @ .\logging\logging.jl:632 [inlined]
+ [33] (::VSCodeServer.var"#66#71"{VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:263
+ [34] #invokelatest#2
+    @ .\essentials.jl:1055 [inlined]
+ [35] invokelatest(::Any)
+    @ Base .\essentials.jl:1052
+ [36] (::VSCodeServer.var"#64#65")()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:34
+================================================================================
+CRASH REPORT [2025-12-16T11:06:00.121]
+================================================================================
+Stage: STL_EXPORT
+Iteration: 0
+Error: InterruptException()
+
+Stacktrace:
+InterruptException:
+Stacktrace:
+  [1] try_yieldto(undo::typeof(Base.ensure_rescheduled))
+    @ Base .\task.jl:958
+  [2] wait()
+    @ Base .\task.jl:1022
+  [3] wait(c::Base.GenericCondition{SpinLock}; first::Bool)
+    @ Base .\condition.jl:130
+  [4] wait
+    @ .\condition.jl:125 [inlined]
+  [5] _wait(t::Task)
+    @ Base .\task.jl:328
+  [6] threading_run(fun::Main.HEXA.Postprocessing.var"#529#threadsfor_fun#12"{Main.HEXA.Postprocessing.var"#529#threadsfor_fun#8#13"{Array{Float32, 3}, Int64, Int64, Int64, Array{Float32, 3}, Int64, Int64, Int64, UnitRange{Int64}}}, static::Bool)
+    @ Base.Threads .\threadingconstructs.jl:167
+  [7] macro expansion
+    @ .\threadingconstructs.jl:189 [inlined]
+  [8] export_smooth_watertight_stl(density::Vector{Float32}, geom::@NamedTuple{nElem_x::Int64, nElem_y::Int64, nElem_z::Int64, dx::Float32, dy::Float32, dz::Float32, shapes::Vector{Any}, actual_elem_count::Int64, max_domain_dim::Float32}, threshold::Float32, filename::String; subdivision_level::Int64, smoothing_passes::Int64, mesh_smoothing_iters::Int64)
+    @ Main.HEXA.Postprocessing c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\IO\Postprocessing.jl:163
+  [9] export_iteration_results(iter::Int64, base_name::String, RESULTS_DIR::String, nodes::Matrix{Float32}, elements::Matrix{Int64}, U_full::Vector{Float32}, F::Vector{Float32}, bc_indicator::Matrix{Float32}, principal_field::Matrix{Float32}, vonmises_field::Vector{Float32}, full_stress_voigt::Matrix{Float32}, l1_stress_norm_field::Vector{Float32}, principal_dir_field::Matrix{Float32}, density::Vector{Float32}, E::Float32, geom::@NamedTuple{nElem_x::Int64, nElem_y::Int64, nElem_z::Int64, dx::Float32, dy::Float32, dz::Float32, shapes::Vector{Any}, actual_elem_count::Int64, max_domain_dim::Float32}; iso_threshold::Float32, current_radius::Float32, config::Dict{Any, Any}, save_bin::Bool, save_stl::Bool, save_vtk::Bool)
+    @ Main.HEXA.Postprocessing c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\IO\Postprocessing.jl:426
+ [10] _run_safe(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:543
+ [11] run_main(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:152
+ [12] top-level scope
+    @ c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:573
+ [13] eval
+    @ .\boot.jl:430 [inlined]
+ [14] include_string(mapexpr::typeof(identity), mod::Module, code::String, filename::String)
+    @ Base .\loading.jl:2643
+ [15] include_string(m::Module, txt::String, fname::String)
+    @ Base .\loading.jl:2653
+ [16] invokelatest(::Any, ::Any, ::Vararg{Any}; kwargs::@Kwargs{})
+    @ Base .\essentials.jl:1055
+ [17] invokelatest(::Any, ::Any, ::Vararg{Any})
+    @ Base .\essentials.jl:1052
+ [18] inlineeval(m::Module, code::String, code_line::Int64, code_column::Int64, file::String; softscope::Bool)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:271
+ [19] (::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:181
+ [20] withpath(f::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, path::String)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:278
+ [21] (::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:179
+ [22] hideprompt(f::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:38
+ [23] #67
+    @ c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:150 [inlined]
+ [24] with_logstate(f::VSCodeServer.var"#67#72"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, logstate::Base.CoreLogging.LogState)
+    @ Base.CoreLogging .\logging\logging.jl:522
+ [25] with_logger
+    @ .\logging\logging.jl:632 [inlined]
+ [26] (::VSCodeServer.var"#66#71"{VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:263
+ [27] #invokelatest#2
+    @ .\essentials.jl:1055 [inlined]
+ [28] invokelatest(::Any)
+    @ Base .\essentials.jl:1052
+ [29] (::VSCodeServer.var"#64#65")()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:34
+
+System State:
+Memory: 97.530 GiB / 127.946 GiB
+GPU Memory: 8.690 GiB / 9.999 GiB
+================================================================================
+
+================================================================================
+CRASH REPORT [2025-12-16T11:19:10.716]
+================================================================================
+Stage: INITIAL_EXPORT
+Iteration: 1
+Error: MethodError(Int64, ("25_000_000",), 0x0000000000006a21)
+
+Stacktrace:
+MethodError: no method matching Int64(::String)
+The type `Int64` exists, but no method is defined for this combination of argument types when trying to construct it.
+
+Closest candidates are:
+  Int64(!Matched::Core.BFloat16)
+   @ BFloat16s C:\Users\USUARIO\.julia\packages\BFloat16s\BmABx\src\bfloat16.jl:341
+  Int64(!Matched::Float32)
+   @ Base float.jl:990
+  Int64(!Matched::Float16)
+   @ Base float.jl:990
+  ...
+
+Stacktrace:
+  [1] export_iteration_results(iter::Int64, base_name::String, RESULTS_DIR::String, nodes::Matrix{Float32}, elements::Matrix{Int64}, U_full::Vector{Float32}, F::Vector{Float32}, bc_indicator::Matrix{Float32}, principal_field::Matrix{Float32}, vonmises_field::Vector{Float32}, full_stress_voigt::Matrix{Float32}, l1_stress_norm_field::Vector{Float32}, principal_dir_field::Matrix{Float32}, density::Vector{Float32}, E::Float32, geom::@NamedTuple{nElem_x::Int64, nElem_y::Int64, nElem_z::Int64, dx::Float32, dy::Float32, dz::Float32, shapes::Vector{Any}, actual_elem_count::Int64, max_domain_dim::Float32}; iso_threshold::Float32, current_radius::Float32, config::Dict{Any, Any}, save_bin::Bool, save_stl::Bool, save_vtk::Bool)
+    @ Main.HEXA.Postprocessing c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\IO\Postprocessing.jl:515
+  [2] _run_safe(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:477
+  [3] run_main(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:152
+  [4] top-level scope
+    @ c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:573
+  [5] eval
+    @ .\boot.jl:430 [inlined]
+  [6] include_string(mapexpr::typeof(identity), mod::Module, code::String, filename::String)
+    @ Base .\loading.jl:2643
+  [7] include_string(m::Module, txt::String, fname::String)
+    @ Base .\loading.jl:2653
+  [8] invokelatest(::Any, ::Any, ::Vararg{Any}; kwargs::@Kwargs{})
+    @ Base .\essentials.jl:1055
+  [9] invokelatest(::Any, ::Any, ::Vararg{Any})
+    @ Base .\essentials.jl:1052
+ [10] inlineeval(m::Module, code::String, code_line::Int64, code_column::Int64, file::String; softscope::Bool)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:271
+ [11] (::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:181
+ [12] withpath(f::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, path::String)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:278
+ [13] (::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:179
+ [14] hideprompt(f::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:38
+ [15] #67
+    @ c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:150 [inlined]
+ [16] with_logstate(f::VSCodeServer.var"#67#72"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, logstate::Base.CoreLogging.LogState)
+    @ Base.CoreLogging .\logging\logging.jl:522
+ [17] with_logger
+    @ .\logging\logging.jl:632 [inlined]
+ [18] (::VSCodeServer.var"#66#71"{VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:263
+ [19] #invokelatest#2
+    @ .\essentials.jl:1055 [inlined]
+ [20] invokelatest(::Any)
+    @ Base .\essentials.jl:1052
+ [21] (::VSCodeServer.var"#64#65")()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:34
+
+System State:
+Memory: 96.680 GiB / 127.946 GiB
+GPU Memory: 8.690 GiB / 9.999 GiB
+================================================================================
+
+================================================================================
+CRASH REPORT [2025-12-16T11:19:15.362]
+================================================================================
+Stage: ITER_EXPORT
+Iteration: 1
+Error: MethodError(Int64, ("25_000_000",), 0x0000000000006a21)
+
+Stacktrace:
+MethodError: no method matching Int64(::String)
+The type `Int64` exists, but no method is defined for this combination of argument types when trying to construct it.
+
+Closest candidates are:
+  Int64(!Matched::Core.BFloat16)
+   @ BFloat16s C:\Users\USUARIO\.julia\packages\BFloat16s\BmABx\src\bfloat16.jl:341
+  Int64(!Matched::Float32)
+   @ Base float.jl:990
+  Int64(!Matched::Float16)
+   @ Base float.jl:990
+  ...
+
+Stacktrace:
+  [1] export_iteration_results(iter::Int64, base_name::String, RESULTS_DIR::String, nodes::Matrix{Float32}, elements::Matrix{Int64}, U_full::Vector{Float32}, F::Vector{Float32}, bc_indicator::Matrix{Float32}, principal_field::Matrix{Float32}, vonmises_field::Vector{Float32}, full_stress_voigt::Matrix{Float32}, l1_stress_norm_field::Vector{Float32}, principal_dir_field::Matrix{Float32}, density::Vector{Float32}, E::Float32, geom::@NamedTuple{nElem_x::Int64, nElem_y::Int64, nElem_z::Int64, dx::Float32, dy::Float32, dz::Float32, shapes::Vector{Any}, actual_elem_count::Int64, max_domain_dim::Float32}; iso_threshold::Float32, current_radius::Float32, config::Dict{Any, Any}, save_bin::Bool, save_stl::Bool, save_vtk::Bool)
+    @ Main.HEXA.Postprocessing c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\IO\Postprocessing.jl:515
+  [2] _run_safe(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:543
+  [3] run_main(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:152
+  [4] top-level scope
+    @ c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:573
+  [5] eval
+    @ .\boot.jl:430 [inlined]
+  [6] include_string(mapexpr::typeof(identity), mod::Module, code::String, filename::String)
+    @ Base .\loading.jl:2643
+  [7] include_string(m::Module, txt::String, fname::String)
+    @ Base .\loading.jl:2653
+  [8] invokelatest(::Any, ::Any, ::Vararg{Any}; kwargs::@Kwargs{})
+    @ Base .\essentials.jl:1055
+  [9] invokelatest(::Any, ::Any, ::Vararg{Any})
+    @ Base .\essentials.jl:1052
+ [10] inlineeval(m::Module, code::String, code_line::Int64, code_column::Int64, file::String; softscope::Bool)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:271
+ [11] (::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:181
+ [12] withpath(f::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, path::String)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:278
+ [13] (::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:179
+ [14] hideprompt(f::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:38
+ [15] #67
+    @ c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:150 [inlined]
+ [16] with_logstate(f::VSCodeServer.var"#67#72"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, logstate::Base.CoreLogging.LogState)
+    @ Base.CoreLogging .\logging\logging.jl:522
+ [17] with_logger
+    @ .\logging\logging.jl:632 [inlined]
+ [18] (::VSCodeServer.var"#66#71"{VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:263
+ [19] #invokelatest#2
+    @ .\essentials.jl:1055 [inlined]
+ [20] invokelatest(::Any)
+    @ Base .\essentials.jl:1052
+ [21] (::VSCodeServer.var"#64#65")()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:34
+
+System State:
+Memory: 96.626 GiB / 127.946 GiB
+GPU Memory: 8.690 GiB / 9.999 GiB
+================================================================================
+
+================================================================================
+CRASH REPORT [2025-12-16T11:19:16.477]
+================================================================================
+Stage: ITER_EXPORT
+Iteration: 2
+Error: MethodError(Int64, ("25_000_000",), 0x0000000000006a21)
+
+Stacktrace:
+MethodError: no method matching Int64(::String)
+The type `Int64` exists, but no method is defined for this combination of argument types when trying to construct it.
+
+Closest candidates are:
+  Int64(!Matched::Core.BFloat16)
+   @ BFloat16s C:\Users\USUARIO\.julia\packages\BFloat16s\BmABx\src\bfloat16.jl:341
+  Int64(!Matched::Float32)
+   @ Base float.jl:990
+  Int64(!Matched::Float16)
+   @ Base float.jl:990
+  ...
+
+Stacktrace:
+  [1] export_iteration_results(iter::Int64, base_name::String, RESULTS_DIR::String, nodes::Matrix{Float32}, elements::Matrix{Int64}, U_full::Vector{Float32}, F::Vector{Float32}, bc_indicator::Matrix{Float32}, principal_field::Matrix{Float32}, vonmises_field::Vector{Float32}, full_stress_voigt::Matrix{Float32}, l1_stress_norm_field::Vector{Float32}, principal_dir_field::Matrix{Float32}, density::Vector{Float32}, E::Float32, geom::@NamedTuple{nElem_x::Int64, nElem_y::Int64, nElem_z::Int64, dx::Float32, dy::Float32, dz::Float32, shapes::Vector{Any}, actual_elem_count::Int64, max_domain_dim::Float32}; iso_threshold::Float32, current_radius::Float32, config::Dict{Any, Any}, save_bin::Bool, save_stl::Bool, save_vtk::Bool)
+    @ Main.HEXA.Postprocessing c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\IO\Postprocessing.jl:515
+  [2] _run_safe(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:543
+  [3] run_main(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:152
+  [4] top-level scope
+    @ c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:573
+  [5] eval
+    @ .\boot.jl:430 [inlined]
+  [6] include_string(mapexpr::typeof(identity), mod::Module, code::String, filename::String)
+    @ Base .\loading.jl:2643
+  [7] include_string(m::Module, txt::String, fname::String)
+    @ Base .\loading.jl:2653
+  [8] invokelatest(::Any, ::Any, ::Vararg{Any}; kwargs::@Kwargs{})
+    @ Base .\essentials.jl:1055
+  [9] invokelatest(::Any, ::Any, ::Vararg{Any})
+    @ Base .\essentials.jl:1052
+ [10] inlineeval(m::Module, code::String, code_line::Int64, code_column::Int64, file::String; softscope::Bool)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:271
+ [11] (::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:181
+ [12] withpath(f::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, path::String)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:278
+ [13] (::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:179
+ [14] hideprompt(f::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:38
+ [15] #67
+    @ c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:150 [inlined]
+ [16] with_logstate(f::VSCodeServer.var"#67#72"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, logstate::Base.CoreLogging.LogState)
+    @ Base.CoreLogging .\logging\logging.jl:522
+ [17] with_logger
+    @ .\logging\logging.jl:632 [inlined]
+ [18] (::VSCodeServer.var"#66#71"{VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:263
+ [19] #invokelatest#2
+    @ .\essentials.jl:1055 [inlined]
+ [20] invokelatest(::Any)
+    @ Base .\essentials.jl:1052
+ [21] (::VSCodeServer.var"#64#65")()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:34
+
+System State:
+Memory: 96.609 GiB / 127.946 GiB
+GPU Memory: 8.690 GiB / 9.999 GiB
+================================================================================
+
+================================================================================
+CRASH REPORT [2025-12-16T11:19:17.292]
+================================================================================
+Stage: ITER_EXPORT
+Iteration: 3
+Error: MethodError(Int64, ("25_000_000",), 0x0000000000006a21)
+
+Stacktrace:
+MethodError: no method matching Int64(::String)
+The type `Int64` exists, but no method is defined for this combination of argument types when trying to construct it.
+
+Closest candidates are:
+  Int64(!Matched::Core.BFloat16)
+   @ BFloat16s C:\Users\USUARIO\.julia\packages\BFloat16s\BmABx\src\bfloat16.jl:341
+  Int64(!Matched::Float32)
+   @ Base float.jl:990
+  Int64(!Matched::Float16)
+   @ Base float.jl:990
+  ...
+
+Stacktrace:
+  [1] export_iteration_results(iter::Int64, base_name::String, RESULTS_DIR::String, nodes::Matrix{Float32}, elements::Matrix{Int64}, U_full::Vector{Float32}, F::Vector{Float32}, bc_indicator::Matrix{Float32}, principal_field::Matrix{Float32}, vonmises_field::Vector{Float32}, full_stress_voigt::Matrix{Float32}, l1_stress_norm_field::Vector{Float32}, principal_dir_field::Matrix{Float32}, density::Vector{Float32}, E::Float32, geom::@NamedTuple{nElem_x::Int64, nElem_y::Int64, nElem_z::Int64, dx::Float32, dy::Float32, dz::Float32, shapes::Vector{Any}, actual_elem_count::Int64, max_domain_dim::Float32}; iso_threshold::Float32, current_radius::Float32, config::Dict{Any, Any}, save_bin::Bool, save_stl::Bool, save_vtk::Bool)
+    @ Main.HEXA.Postprocessing c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\IO\Postprocessing.jl:515
+  [2] _run_safe(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:543
+  [3] run_main(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:152
+  [4] top-level scope
+    @ c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:573
+  [5] eval
+    @ .\boot.jl:430 [inlined]
+  [6] include_string(mapexpr::typeof(identity), mod::Module, code::String, filename::String)
+    @ Base .\loading.jl:2643
+  [7] include_string(m::Module, txt::String, fname::String)
+    @ Base .\loading.jl:2653
+  [8] invokelatest(::Any, ::Any, ::Vararg{Any}; kwargs::@Kwargs{})
+    @ Base .\essentials.jl:1055
+  [9] invokelatest(::Any, ::Any, ::Vararg{Any})
+    @ Base .\essentials.jl:1052
+ [10] inlineeval(m::Module, code::String, code_line::Int64, code_column::Int64, file::String; softscope::Bool)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:271
+ [11] (::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:181
+ [12] withpath(f::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, path::String)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:278
+ [13] (::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:179
+ [14] hideprompt(f::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:38
+ [15] #67
+    @ c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:150 [inlined]
+ [16] with_logstate(f::VSCodeServer.var"#67#72"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, logstate::Base.CoreLogging.LogState)
+    @ Base.CoreLogging .\logging\logging.jl:522
+ [17] with_logger
+    @ .\logging\logging.jl:632 [inlined]
+ [18] (::VSCodeServer.var"#66#71"{VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:263
+ [19] #invokelatest#2
+    @ .\essentials.jl:1055 [inlined]
+ [20] invokelatest(::Any)
+    @ Base .\essentials.jl:1052
+ [21] (::VSCodeServer.var"#64#65")()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:34
+
+System State:
+Memory: 96.599 GiB / 127.946 GiB
+GPU Memory: 8.690 GiB / 9.999 GiB
+================================================================================
+
+================================================================================
+CRASH REPORT [2025-12-16T11:19:18.169]
+================================================================================
+Stage: ITER_EXPORT
+Iteration: 4
+Error: MethodError(Int64, ("25_000_000",), 0x0000000000006a21)
+
+Stacktrace:
+MethodError: no method matching Int64(::String)
+The type `Int64` exists, but no method is defined for this combination of argument types when trying to construct it.
+
+Closest candidates are:
+  Int64(!Matched::Core.BFloat16)
+   @ BFloat16s C:\Users\USUARIO\.julia\packages\BFloat16s\BmABx\src\bfloat16.jl:341
+  Int64(!Matched::Float32)
+   @ Base float.jl:990
+  Int64(!Matched::Float16)
+   @ Base float.jl:990
+  ...
+
+Stacktrace:
+  [1] export_iteration_results(iter::Int64, base_name::String, RESULTS_DIR::String, nodes::Matrix{Float32}, elements::Matrix{Int64}, U_full::Vector{Float32}, F::Vector{Float32}, bc_indicator::Matrix{Float32}, principal_field::Matrix{Float32}, vonmises_field::Vector{Float32}, full_stress_voigt::Matrix{Float32}, l1_stress_norm_field::Vector{Float32}, principal_dir_field::Matrix{Float32}, density::Vector{Float32}, E::Float32, geom::@NamedTuple{nElem_x::Int64, nElem_y::Int64, nElem_z::Int64, dx::Float32, dy::Float32, dz::Float32, shapes::Vector{Any}, actual_elem_count::Int64, max_domain_dim::Float32}; iso_threshold::Float32, current_radius::Float32, config::Dict{Any, Any}, save_bin::Bool, save_stl::Bool, save_vtk::Bool)
+    @ Main.HEXA.Postprocessing c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\IO\Postprocessing.jl:515
+  [2] _run_safe(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:543
+  [3] run_main(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:152
+  [4] top-level scope
+    @ c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:573
+  [5] eval
+    @ .\boot.jl:430 [inlined]
+  [6] include_string(mapexpr::typeof(identity), mod::Module, code::String, filename::String)
+    @ Base .\loading.jl:2643
+  [7] include_string(m::Module, txt::String, fname::String)
+    @ Base .\loading.jl:2653
+  [8] invokelatest(::Any, ::Any, ::Vararg{Any}; kwargs::@Kwargs{})
+    @ Base .\essentials.jl:1055
+  [9] invokelatest(::Any, ::Any, ::Vararg{Any})
+    @ Base .\essentials.jl:1052
+ [10] inlineeval(m::Module, code::String, code_line::Int64, code_column::Int64, file::String; softscope::Bool)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:271
+ [11] (::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:181
+ [12] withpath(f::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, path::String)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:278
+ [13] (::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:179
+ [14] hideprompt(f::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:38
+ [15] #67
+    @ c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:150 [inlined]
+ [16] with_logstate(f::VSCodeServer.var"#67#72"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, logstate::Base.CoreLogging.LogState)
+    @ Base.CoreLogging .\logging\logging.jl:522
+ [17] with_logger
+    @ .\logging\logging.jl:632 [inlined]
+ [18] (::VSCodeServer.var"#66#71"{VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:263
+ [19] #invokelatest#2
+    @ .\essentials.jl:1055 [inlined]
+ [20] invokelatest(::Any)
+    @ Base .\essentials.jl:1052
+ [21] (::VSCodeServer.var"#64#65")()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:34
+
+System State:
+Memory: 96.598 GiB / 127.946 GiB
+GPU Memory: 8.690 GiB / 9.999 GiB
+================================================================================
+
+================================================================================
+CRASH REPORT [2025-12-16T11:19:18.994]
+================================================================================
+Stage: ITER_EXPORT
+Iteration: 5
+Error: MethodError(Int64, ("25_000_000",), 0x0000000000006a21)
+
+Stacktrace:
+MethodError: no method matching Int64(::String)
+The type `Int64` exists, but no method is defined for this combination of argument types when trying to construct it.
+
+Closest candidates are:
+  Int64(!Matched::Core.BFloat16)
+   @ BFloat16s C:\Users\USUARIO\.julia\packages\BFloat16s\BmABx\src\bfloat16.jl:341
+  Int64(!Matched::Float32)
+   @ Base float.jl:990
+  Int64(!Matched::Float16)
+   @ Base float.jl:990
+  ...
+
+Stacktrace:
+  [1] export_iteration_results(iter::Int64, base_name::String, RESULTS_DIR::String, nodes::Matrix{Float32}, elements::Matrix{Int64}, U_full::Vector{Float32}, F::Vector{Float32}, bc_indicator::Matrix{Float32}, principal_field::Matrix{Float32}, vonmises_field::Vector{Float32}, full_stress_voigt::Matrix{Float32}, l1_stress_norm_field::Vector{Float32}, principal_dir_field::Matrix{Float32}, density::Vector{Float32}, E::Float32, geom::@NamedTuple{nElem_x::Int64, nElem_y::Int64, nElem_z::Int64, dx::Float32, dy::Float32, dz::Float32, shapes::Vector{Any}, actual_elem_count::Int64, max_domain_dim::Float32}; iso_threshold::Float32, current_radius::Float32, config::Dict{Any, Any}, save_bin::Bool, save_stl::Bool, save_vtk::Bool)
+    @ Main.HEXA.Postprocessing c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\IO\Postprocessing.jl:515
+  [2] _run_safe(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:543
+  [3] run_main(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:152
+  [4] top-level scope
+    @ c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:573
+  [5] eval
+    @ .\boot.jl:430 [inlined]
+  [6] include_string(mapexpr::typeof(identity), mod::Module, code::String, filename::String)
+    @ Base .\loading.jl:2643
+  [7] include_string(m::Module, txt::String, fname::String)
+    @ Base .\loading.jl:2653
+  [8] invokelatest(::Any, ::Any, ::Vararg{Any}; kwargs::@Kwargs{})
+    @ Base .\essentials.jl:1055
+  [9] invokelatest(::Any, ::Any, ::Vararg{Any})
+    @ Base .\essentials.jl:1052
+ [10] inlineeval(m::Module, code::String, code_line::Int64, code_column::Int64, file::String; softscope::Bool)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:271
+ [11] (::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:181
+ [12] withpath(f::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, path::String)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:278
+ [13] (::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:179
+ [14] hideprompt(f::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:38
+ [15] #67
+    @ c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:150 [inlined]
+ [16] with_logstate(f::VSCodeServer.var"#67#72"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, logstate::Base.CoreLogging.LogState)
+    @ Base.CoreLogging .\logging\logging.jl:522
+ [17] with_logger
+    @ .\logging\logging.jl:632 [inlined]
+ [18] (::VSCodeServer.var"#66#71"{VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:263
+ [19] #invokelatest#2
+    @ .\essentials.jl:1055 [inlined]
+ [20] invokelatest(::Any)
+    @ Base .\essentials.jl:1052
+ [21] (::VSCodeServer.var"#64#65")()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:34
+
+System State:
+Memory: 96.599 GiB / 127.946 GiB
+GPU Memory: 8.690 GiB / 9.999 GiB
+================================================================================
+
+================================================================================
+CRASH REPORT [2025-12-16T11:19:20.933]
+================================================================================
+Stage: ITER_EXPORT
+Iteration: 6
+Error: MethodError(Int64, ("25_000_000",), 0x0000000000006a21)
+
+Stacktrace:
+MethodError: no method matching Int64(::String)
+The type `Int64` exists, but no method is defined for this combination of argument types when trying to construct it.
+
+Closest candidates are:
+  Int64(!Matched::Core.BFloat16)
+   @ BFloat16s C:\Users\USUARIO\.julia\packages\BFloat16s\BmABx\src\bfloat16.jl:341
+  Int64(!Matched::Float32)
+   @ Base float.jl:990
+  Int64(!Matched::Float16)
+   @ Base float.jl:990
+  ...
+
+Stacktrace:
+  [1] export_iteration_results(iter::Int64, base_name::String, RESULTS_DIR::String, nodes::Matrix{Float32}, elements::Matrix{Int64}, U_full::Vector{Float32}, F::Vector{Float32}, bc_indicator::Matrix{Float32}, principal_field::Matrix{Float32}, vonmises_field::Vector{Float32}, full_stress_voigt::Matrix{Float32}, l1_stress_norm_field::Vector{Float32}, principal_dir_field::Matrix{Float32}, density::Vector{Float32}, E::Float32, geom::@NamedTuple{nElem_x::Int64, nElem_y::Int64, nElem_z::Int64, dx::Float32, dy::Float32, dz::Float32, shapes::Vector{Any}, actual_elem_count::Int64, max_domain_dim::Float32}; iso_threshold::Float32, current_radius::Float32, config::Dict{Any, Any}, save_bin::Bool, save_stl::Bool, save_vtk::Bool)
+    @ Main.HEXA.Postprocessing c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\IO\Postprocessing.jl:515
+  [2] _run_safe(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:543
+  [3] run_main(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:152
+  [4] top-level scope
+    @ c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:573
+  [5] eval
+    @ .\boot.jl:430 [inlined]
+  [6] include_string(mapexpr::typeof(identity), mod::Module, code::String, filename::String)
+    @ Base .\loading.jl:2643
+  [7] include_string(m::Module, txt::String, fname::String)
+    @ Base .\loading.jl:2653
+  [8] invokelatest(::Any, ::Any, ::Vararg{Any}; kwargs::@Kwargs{})
+    @ Base .\essentials.jl:1055
+  [9] invokelatest(::Any, ::Any, ::Vararg{Any})
+    @ Base .\essentials.jl:1052
+ [10] inlineeval(m::Module, code::String, code_line::Int64, code_column::Int64, file::String; softscope::Bool)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:271
+ [11] (::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:181
+ [12] withpath(f::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, path::String)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:278
+ [13] (::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:179
+ [14] hideprompt(f::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:38
+ [15] #67
+    @ c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:150 [inlined]
+ [16] with_logstate(f::VSCodeServer.var"#67#72"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, logstate::Base.CoreLogging.LogState)
+    @ Base.CoreLogging .\logging\logging.jl:522
+ [17] with_logger
+    @ .\logging\logging.jl:632 [inlined]
+ [18] (::VSCodeServer.var"#66#71"{VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:263
+ [19] #invokelatest#2
+    @ .\essentials.jl:1055 [inlined]
+ [20] invokelatest(::Any)
+    @ Base .\essentials.jl:1052
+ [21] (::VSCodeServer.var"#64#65")()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:34
+
+System State:
+Memory: 96.610 GiB / 127.946 GiB
+GPU Memory: 8.722 GiB / 9.999 GiB
+================================================================================
+
+================================================================================
+CRASH REPORT [2025-12-16T11:19:21.975]
+================================================================================
+Stage: ITER_EXPORT
+Iteration: 7
+Error: MethodError(Int64, ("25_000_000",), 0x0000000000006a21)
+
+Stacktrace:
+MethodError: no method matching Int64(::String)
+The type `Int64` exists, but no method is defined for this combination of argument types when trying to construct it.
+
+Closest candidates are:
+  Int64(!Matched::Core.BFloat16)
+   @ BFloat16s C:\Users\USUARIO\.julia\packages\BFloat16s\BmABx\src\bfloat16.jl:341
+  Int64(!Matched::Float32)
+   @ Base float.jl:990
+  Int64(!Matched::Float16)
+   @ Base float.jl:990
+  ...
+
+Stacktrace:
+  [1] export_iteration_results(iter::Int64, base_name::String, RESULTS_DIR::String, nodes::Matrix{Float32}, elements::Matrix{Int64}, U_full::Vector{Float32}, F::Vector{Float32}, bc_indicator::Matrix{Float32}, principal_field::Matrix{Float32}, vonmises_field::Vector{Float32}, full_stress_voigt::Matrix{Float32}, l1_stress_norm_field::Vector{Float32}, principal_dir_field::Matrix{Float32}, density::Vector{Float32}, E::Float32, geom::@NamedTuple{nElem_x::Int64, nElem_y::Int64, nElem_z::Int64, dx::Float32, dy::Float32, dz::Float32, shapes::Vector{Any}, actual_elem_count::Int64, max_domain_dim::Float32}; iso_threshold::Float32, current_radius::Float32, config::Dict{Any, Any}, save_bin::Bool, save_stl::Bool, save_vtk::Bool)
+    @ Main.HEXA.Postprocessing c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\IO\Postprocessing.jl:515
+  [2] _run_safe(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:543
+  [3] run_main(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:152
+  [4] top-level scope
+    @ c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:573
+  [5] eval
+    @ .\boot.jl:430 [inlined]
+  [6] include_string(mapexpr::typeof(identity), mod::Module, code::String, filename::String)
+    @ Base .\loading.jl:2643
+  [7] include_string(m::Module, txt::String, fname::String)
+    @ Base .\loading.jl:2653
+  [8] invokelatest(::Any, ::Any, ::Vararg{Any}; kwargs::@Kwargs{})
+    @ Base .\essentials.jl:1055
+  [9] invokelatest(::Any, ::Any, ::Vararg{Any})
+    @ Base .\essentials.jl:1052
+ [10] inlineeval(m::Module, code::String, code_line::Int64, code_column::Int64, file::String; softscope::Bool)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:271
+ [11] (::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:181
+ [12] withpath(f::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, path::String)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:278
+ [13] (::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:179
+ [14] hideprompt(f::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:38
+ [15] #67
+    @ c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:150 [inlined]
+ [16] with_logstate(f::VSCodeServer.var"#67#72"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, logstate::Base.CoreLogging.LogState)
+    @ Base.CoreLogging .\logging\logging.jl:522
+ [17] with_logger
+    @ .\logging\logging.jl:632 [inlined]
+ [18] (::VSCodeServer.var"#66#71"{VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:263
+ [19] #invokelatest#2
+    @ .\essentials.jl:1055 [inlined]
+ [20] invokelatest(::Any)
+    @ Base .\essentials.jl:1052
+ [21] (::VSCodeServer.var"#64#65")()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:34
+
+System State:
+Memory: 96.611 GiB / 127.946 GiB
+GPU Memory: 8.722 GiB / 9.999 GiB
+================================================================================
+
+================================================================================
+CRASH REPORT [2025-12-16T11:19:23.043]
+================================================================================
+Stage: ITER_EXPORT
+Iteration: 8
+Error: MethodError(Int64, ("25_000_000",), 0x0000000000006a21)
+
+Stacktrace:
+MethodError: no method matching Int64(::String)
+The type `Int64` exists, but no method is defined for this combination of argument types when trying to construct it.
+
+Closest candidates are:
+  Int64(!Matched::Core.BFloat16)
+   @ BFloat16s C:\Users\USUARIO\.julia\packages\BFloat16s\BmABx\src\bfloat16.jl:341
+  Int64(!Matched::Float32)
+   @ Base float.jl:990
+  Int64(!Matched::Float16)
+   @ Base float.jl:990
+  ...
+
+Stacktrace:
+  [1] export_iteration_results(iter::Int64, base_name::String, RESULTS_DIR::String, nodes::Matrix{Float32}, elements::Matrix{Int64}, U_full::Vector{Float32}, F::Vector{Float32}, bc_indicator::Matrix{Float32}, principal_field::Matrix{Float32}, vonmises_field::Vector{Float32}, full_stress_voigt::Matrix{Float32}, l1_stress_norm_field::Vector{Float32}, principal_dir_field::Matrix{Float32}, density::Vector{Float32}, E::Float32, geom::@NamedTuple{nElem_x::Int64, nElem_y::Int64, nElem_z::Int64, dx::Float32, dy::Float32, dz::Float32, shapes::Vector{Any}, actual_elem_count::Int64, max_domain_dim::Float32}; iso_threshold::Float32, current_radius::Float32, config::Dict{Any, Any}, save_bin::Bool, save_stl::Bool, save_vtk::Bool)
+    @ Main.HEXA.Postprocessing c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\IO\Postprocessing.jl:515
+  [2] _run_safe(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:543
+  [3] run_main(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:152
+  [4] top-level scope
+    @ c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:573
+  [5] eval
+    @ .\boot.jl:430 [inlined]
+  [6] include_string(mapexpr::typeof(identity), mod::Module, code::String, filename::String)
+    @ Base .\loading.jl:2643
+  [7] include_string(m::Module, txt::String, fname::String)
+    @ Base .\loading.jl:2653
+  [8] invokelatest(::Any, ::Any, ::Vararg{Any}; kwargs::@Kwargs{})
+    @ Base .\essentials.jl:1055
+  [9] invokelatest(::Any, ::Any, ::Vararg{Any})
+    @ Base .\essentials.jl:1052
+ [10] inlineeval(m::Module, code::String, code_line::Int64, code_column::Int64, file::String; softscope::Bool)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:271
+ [11] (::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:181
+ [12] withpath(f::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, path::String)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:278
+ [13] (::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:179
+ [14] hideprompt(f::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:38
+ [15] #67
+    @ c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:150 [inlined]
+ [16] with_logstate(f::VSCodeServer.var"#67#72"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, logstate::Base.CoreLogging.LogState)
+    @ Base.CoreLogging .\logging\logging.jl:522
+ [17] with_logger
+    @ .\logging\logging.jl:632 [inlined]
+ [18] (::VSCodeServer.var"#66#71"{VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:263
+ [19] #invokelatest#2
+    @ .\essentials.jl:1055 [inlined]
+ [20] invokelatest(::Any)
+    @ Base .\essentials.jl:1052
+ [21] (::VSCodeServer.var"#64#65")()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:34
+
+System State:
+Memory: 96.615 GiB / 127.946 GiB
+GPU Memory: 8.722 GiB / 9.999 GiB
+================================================================================
+
+================================================================================
+CRASH REPORT [2025-12-16T11:19:24.262]
+================================================================================
+Stage: ITER_EXPORT
+Iteration: 9
+Error: MethodError(Int64, ("25_000_000",), 0x0000000000006a21)
+
+Stacktrace:
+MethodError: no method matching Int64(::String)
+The type `Int64` exists, but no method is defined for this combination of argument types when trying to construct it.
+
+Closest candidates are:
+  Int64(!Matched::Core.BFloat16)
+   @ BFloat16s C:\Users\USUARIO\.julia\packages\BFloat16s\BmABx\src\bfloat16.jl:341
+  Int64(!Matched::Float32)
+   @ Base float.jl:990
+  Int64(!Matched::Float16)
+   @ Base float.jl:990
+  ...
+
+Stacktrace:
+  [1] export_iteration_results(iter::Int64, base_name::String, RESULTS_DIR::String, nodes::Matrix{Float32}, elements::Matrix{Int64}, U_full::Vector{Float32}, F::Vector{Float32}, bc_indicator::Matrix{Float32}, principal_field::Matrix{Float32}, vonmises_field::Vector{Float32}, full_stress_voigt::Matrix{Float32}, l1_stress_norm_field::Vector{Float32}, principal_dir_field::Matrix{Float32}, density::Vector{Float32}, E::Float32, geom::@NamedTuple{nElem_x::Int64, nElem_y::Int64, nElem_z::Int64, dx::Float32, dy::Float32, dz::Float32, shapes::Vector{Any}, actual_elem_count::Int64, max_domain_dim::Float32}; iso_threshold::Float32, current_radius::Float32, config::Dict{Any, Any}, save_bin::Bool, save_stl::Bool, save_vtk::Bool)
+    @ Main.HEXA.Postprocessing c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\IO\Postprocessing.jl:515
+  [2] _run_safe(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:543
+  [3] run_main(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:152
+  [4] top-level scope
+    @ c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:573
+  [5] eval
+    @ .\boot.jl:430 [inlined]
+  [6] include_string(mapexpr::typeof(identity), mod::Module, code::String, filename::String)
+    @ Base .\loading.jl:2643
+  [7] include_string(m::Module, txt::String, fname::String)
+    @ Base .\loading.jl:2653
+  [8] invokelatest(::Any, ::Any, ::Vararg{Any}; kwargs::@Kwargs{})
+    @ Base .\essentials.jl:1055
+  [9] invokelatest(::Any, ::Any, ::Vararg{Any})
+    @ Base .\essentials.jl:1052
+ [10] inlineeval(m::Module, code::String, code_line::Int64, code_column::Int64, file::String; softscope::Bool)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:271
+ [11] (::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:181
+ [12] withpath(f::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, path::String)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:278
+ [13] (::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:179
+ [14] hideprompt(f::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:38
+ [15] #67
+    @ c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:150 [inlined]
+ [16] with_logstate(f::VSCodeServer.var"#67#72"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, logstate::Base.CoreLogging.LogState)
+    @ Base.CoreLogging .\logging\logging.jl:522
+ [17] with_logger
+    @ .\logging\logging.jl:632 [inlined]
+ [18] (::VSCodeServer.var"#66#71"{VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:263
+ [19] #invokelatest#2
+    @ .\essentials.jl:1055 [inlined]
+ [20] invokelatest(::Any)
+    @ Base .\essentials.jl:1052
+ [21] (::VSCodeServer.var"#64#65")()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:34
+
+System State:
+Memory: 96.616 GiB / 127.946 GiB
+GPU Memory: 8.722 GiB / 9.999 GiB
+================================================================================
+
+================================================================================
+CRASH REPORT [2025-12-16T11:19:25.451]
+================================================================================
+Stage: ITER_EXPORT
+Iteration: 10
+Error: MethodError(Int64, ("25_000_000",), 0x0000000000006a21)
+
+Stacktrace:
+MethodError: no method matching Int64(::String)
+The type `Int64` exists, but no method is defined for this combination of argument types when trying to construct it.
+
+Closest candidates are:
+  Int64(!Matched::Core.BFloat16)
+   @ BFloat16s C:\Users\USUARIO\.julia\packages\BFloat16s\BmABx\src\bfloat16.jl:341
+  Int64(!Matched::Float32)
+   @ Base float.jl:990
+  Int64(!Matched::Float16)
+   @ Base float.jl:990
+  ...
+
+Stacktrace:
+  [1] export_iteration_results(iter::Int64, base_name::String, RESULTS_DIR::String, nodes::Matrix{Float32}, elements::Matrix{Int64}, U_full::Vector{Float32}, F::Vector{Float32}, bc_indicator::Matrix{Float32}, principal_field::Matrix{Float32}, vonmises_field::Vector{Float32}, full_stress_voigt::Matrix{Float32}, l1_stress_norm_field::Vector{Float32}, principal_dir_field::Matrix{Float32}, density::Vector{Float32}, E::Float32, geom::@NamedTuple{nElem_x::Int64, nElem_y::Int64, nElem_z::Int64, dx::Float32, dy::Float32, dz::Float32, shapes::Vector{Any}, actual_elem_count::Int64, max_domain_dim::Float32}; iso_threshold::Float32, current_radius::Float32, config::Dict{Any, Any}, save_bin::Bool, save_stl::Bool, save_vtk::Bool)
+    @ Main.HEXA.Postprocessing c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\IO\Postprocessing.jl:515
+  [2] _run_safe(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:543
+  [3] run_main(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:152
+  [4] top-level scope
+    @ c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:573
+  [5] eval
+    @ .\boot.jl:430 [inlined]
+  [6] include_string(mapexpr::typeof(identity), mod::Module, code::String, filename::String)
+    @ Base .\loading.jl:2643
+  [7] include_string(m::Module, txt::String, fname::String)
+    @ Base .\loading.jl:2653
+  [8] invokelatest(::Any, ::Any, ::Vararg{Any}; kwargs::@Kwargs{})
+    @ Base .\essentials.jl:1055
+  [9] invokelatest(::Any, ::Any, ::Vararg{Any})
+    @ Base .\essentials.jl:1052
+ [10] inlineeval(m::Module, code::String, code_line::Int64, code_column::Int64, file::String; softscope::Bool)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:271
+ [11] (::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:181
+ [12] withpath(f::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, path::String)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:278
+ [13] (::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:179
+ [14] hideprompt(f::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:38
+ [15] #67
+    @ c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:150 [inlined]
+ [16] with_logstate(f::VSCodeServer.var"#67#72"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, logstate::Base.CoreLogging.LogState)
+    @ Base.CoreLogging .\logging\logging.jl:522
+ [17] with_logger
+    @ .\logging\logging.jl:632 [inlined]
+ [18] (::VSCodeServer.var"#66#71"{VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:263
+ [19] #invokelatest#2
+    @ .\essentials.jl:1055 [inlined]
+ [20] invokelatest(::Any)
+    @ Base .\essentials.jl:1052
+ [21] (::VSCodeServer.var"#64#65")()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:34
+
+System State:
+Memory: 96.604 GiB / 127.946 GiB
+GPU Memory: 8.722 GiB / 9.999 GiB
+================================================================================
+
+================================================================================
+CRASH REPORT [2025-12-16T11:19:27.473]
+================================================================================
+Stage: ITER_EXPORT
+Iteration: 11
+Error: MethodError(Int64, ("25_000_000",), 0x0000000000006a21)
+
+Stacktrace:
+MethodError: no method matching Int64(::String)
+The type `Int64` exists, but no method is defined for this combination of argument types when trying to construct it.
+
+Closest candidates are:
+  Int64(!Matched::Core.BFloat16)
+   @ BFloat16s C:\Users\USUARIO\.julia\packages\BFloat16s\BmABx\src\bfloat16.jl:341
+  Int64(!Matched::Float32)
+   @ Base float.jl:990
+  Int64(!Matched::Float16)
+   @ Base float.jl:990
+  ...
+
+Stacktrace:
+  [1] export_iteration_results(iter::Int64, base_name::String, RESULTS_DIR::String, nodes::Matrix{Float32}, elements::Matrix{Int64}, U_full::Vector{Float32}, F::Vector{Float32}, bc_indicator::Matrix{Float32}, principal_field::Matrix{Float32}, vonmises_field::Vector{Float32}, full_stress_voigt::Matrix{Float32}, l1_stress_norm_field::Vector{Float32}, principal_dir_field::Matrix{Float32}, density::Vector{Float32}, E::Float32, geom::@NamedTuple{nElem_x::Int64, nElem_y::Int64, nElem_z::Int64, dx::Float32, dy::Float32, dz::Float32, shapes::Vector{Any}, actual_elem_count::Int64, max_domain_dim::Float32}; iso_threshold::Float32, current_radius::Float32, config::Dict{Any, Any}, save_bin::Bool, save_stl::Bool, save_vtk::Bool)
+    @ Main.HEXA.Postprocessing c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\IO\Postprocessing.jl:515
+  [2] _run_safe(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:543
+  [3] run_main(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:152
+  [4] top-level scope
+    @ c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:573
+  [5] eval
+    @ .\boot.jl:430 [inlined]
+  [6] include_string(mapexpr::typeof(identity), mod::Module, code::String, filename::String)
+    @ Base .\loading.jl:2643
+  [7] include_string(m::Module, txt::String, fname::String)
+    @ Base .\loading.jl:2653
+  [8] invokelatest(::Any, ::Any, ::Vararg{Any}; kwargs::@Kwargs{})
+    @ Base .\essentials.jl:1055
+  [9] invokelatest(::Any, ::Any, ::Vararg{Any})
+    @ Base .\essentials.jl:1052
+ [10] inlineeval(m::Module, code::String, code_line::Int64, code_column::Int64, file::String; softscope::Bool)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:271
+ [11] (::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:181
+ [12] withpath(f::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, path::String)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:278
+ [13] (::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:179
+ [14] hideprompt(f::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:38
+ [15] #67
+    @ c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:150 [inlined]
+ [16] with_logstate(f::VSCodeServer.var"#67#72"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, logstate::Base.CoreLogging.LogState)
+    @ Base.CoreLogging .\logging\logging.jl:522
+ [17] with_logger
+    @ .\logging\logging.jl:632 [inlined]
+ [18] (::VSCodeServer.var"#66#71"{VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:263
+ [19] #invokelatest#2
+    @ .\essentials.jl:1055 [inlined]
+ [20] invokelatest(::Any)
+    @ Base .\essentials.jl:1052
+ [21] (::VSCodeServer.var"#64#65")()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:34
+
+System State:
+Memory: 96.545 GiB / 127.946 GiB
+GPU Memory: 8.690 GiB / 9.999 GiB
+================================================================================
+
+================================================================================
+CRASH REPORT [2025-12-16T11:19:28.895]
+================================================================================
+Stage: ITER_EXPORT
+Iteration: 12
+Error: MethodError(Int64, ("25_000_000",), 0x0000000000006a21)
+
+Stacktrace:
+MethodError: no method matching Int64(::String)
+The type `Int64` exists, but no method is defined for this combination of argument types when trying to construct it.
+
+Closest candidates are:
+  Int64(!Matched::Core.BFloat16)
+   @ BFloat16s C:\Users\USUARIO\.julia\packages\BFloat16s\BmABx\src\bfloat16.jl:341
+  Int64(!Matched::Float32)
+   @ Base float.jl:990
+  Int64(!Matched::Float16)
+   @ Base float.jl:990
+  ...
+
+Stacktrace:
+  [1] export_iteration_results(iter::Int64, base_name::String, RESULTS_DIR::String, nodes::Matrix{Float32}, elements::Matrix{Int64}, U_full::Vector{Float32}, F::Vector{Float32}, bc_indicator::Matrix{Float32}, principal_field::Matrix{Float32}, vonmises_field::Vector{Float32}, full_stress_voigt::Matrix{Float32}, l1_stress_norm_field::Vector{Float32}, principal_dir_field::Matrix{Float32}, density::Vector{Float32}, E::Float32, geom::@NamedTuple{nElem_x::Int64, nElem_y::Int64, nElem_z::Int64, dx::Float32, dy::Float32, dz::Float32, shapes::Vector{Any}, actual_elem_count::Int64, max_domain_dim::Float32}; iso_threshold::Float32, current_radius::Float32, config::Dict{Any, Any}, save_bin::Bool, save_stl::Bool, save_vtk::Bool)
+    @ Main.HEXA.Postprocessing c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\IO\Postprocessing.jl:515
+  [2] _run_safe(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:543
+  [3] run_main(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:152
+  [4] top-level scope
+    @ c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:573
+  [5] eval
+    @ .\boot.jl:430 [inlined]
+  [6] include_string(mapexpr::typeof(identity), mod::Module, code::String, filename::String)
+    @ Base .\loading.jl:2643
+  [7] include_string(m::Module, txt::String, fname::String)
+    @ Base .\loading.jl:2653
+  [8] invokelatest(::Any, ::Any, ::Vararg{Any}; kwargs::@Kwargs{})
+    @ Base .\essentials.jl:1055
+  [9] invokelatest(::Any, ::Any, ::Vararg{Any})
+    @ Base .\essentials.jl:1052
+ [10] inlineeval(m::Module, code::String, code_line::Int64, code_column::Int64, file::String; softscope::Bool)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:271
+ [11] (::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:181
+ [12] withpath(f::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, path::String)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:278
+ [13] (::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:179
+ [14] hideprompt(f::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:38
+ [15] #67
+    @ c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:150 [inlined]
+ [16] with_logstate(f::VSCodeServer.var"#67#72"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, logstate::Base.CoreLogging.LogState)
+    @ Base.CoreLogging .\logging\logging.jl:522
+ [17] with_logger
+    @ .\logging\logging.jl:632 [inlined]
+ [18] (::VSCodeServer.var"#66#71"{VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:263
+ [19] #invokelatest#2
+    @ .\essentials.jl:1055 [inlined]
+ [20] invokelatest(::Any)
+    @ Base .\essentials.jl:1052
+ [21] (::VSCodeServer.var"#64#65")()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:34
+
+System State:
+Memory: 96.575 GiB / 127.946 GiB
+GPU Memory: 8.690 GiB / 9.999 GiB
+================================================================================
+
+================================================================================
+CRASH REPORT [2025-12-16T11:19:30.285]
+================================================================================
+Stage: ITER_EXPORT
+Iteration: 13
+Error: MethodError(Int64, ("25_000_000",), 0x0000000000006a21)
+
+Stacktrace:
+MethodError: no method matching Int64(::String)
+The type `Int64` exists, but no method is defined for this combination of argument types when trying to construct it.
+
+Closest candidates are:
+  Int64(!Matched::Core.BFloat16)
+   @ BFloat16s C:\Users\USUARIO\.julia\packages\BFloat16s\BmABx\src\bfloat16.jl:341
+  Int64(!Matched::Float32)
+   @ Base float.jl:990
+  Int64(!Matched::Float16)
+   @ Base float.jl:990
+  ...
+
+Stacktrace:
+  [1] export_iteration_results(iter::Int64, base_name::String, RESULTS_DIR::String, nodes::Matrix{Float32}, elements::Matrix{Int64}, U_full::Vector{Float32}, F::Vector{Float32}, bc_indicator::Matrix{Float32}, principal_field::Matrix{Float32}, vonmises_field::Vector{Float32}, full_stress_voigt::Matrix{Float32}, l1_stress_norm_field::Vector{Float32}, principal_dir_field::Matrix{Float32}, density::Vector{Float32}, E::Float32, geom::@NamedTuple{nElem_x::Int64, nElem_y::Int64, nElem_z::Int64, dx::Float32, dy::Float32, dz::Float32, shapes::Vector{Any}, actual_elem_count::Int64, max_domain_dim::Float32}; iso_threshold::Float32, current_radius::Float32, config::Dict{Any, Any}, save_bin::Bool, save_stl::Bool, save_vtk::Bool)
+    @ Main.HEXA.Postprocessing c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\IO\Postprocessing.jl:515
+  [2] _run_safe(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:543
+  [3] run_main(input_file::String)
+    @ Main.HEXA c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:152
+  [4] top-level scope
+    @ c:\V112_2025_12_15_HEXATOP_GMG_INT32_fixes\src\Main.jl:573
+  [5] eval
+    @ .\boot.jl:430 [inlined]
+  [6] include_string(mapexpr::typeof(identity), mod::Module, code::String, filename::String)
+    @ Base .\loading.jl:2643
+  [7] include_string(m::Module, txt::String, fname::String)
+    @ Base .\loading.jl:2653
+  [8] invokelatest(::Any, ::Any, ::Vararg{Any}; kwargs::@Kwargs{})
+    @ Base .\essentials.jl:1055
+  [9] invokelatest(::Any, ::Any, ::Vararg{Any})
+    @ Base .\essentials.jl:1052
+ [10] inlineeval(m::Module, code::String, code_line::Int64, code_column::Int64, file::String; softscope::Bool)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:271
+ [11] (::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:181
+ [12] withpath(f::VSCodeServer.var"#69#74"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, path::String)
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:278
+ [13] (::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:179
+ [14] hideprompt(f::VSCodeServer.var"#68#73"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams})
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\repl.jl:38
+ [15] #67
+    @ c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:150 [inlined]
+ [16] with_logstate(f::VSCodeServer.var"#67#72"{Bool, Bool, Bool, Module, String, Int64, Int64, String, VSCodeServer.ReplRunCodeRequestParams}, logstate::Base.CoreLogging.LogState)
+    @ Base.CoreLogging .\logging\logging.jl:522
+ [17] with_logger
+    @ .\logging\logging.jl:632 [inlined]
+ [18] (::VSCodeServer.var"#66#71"{VSCodeServer.ReplRunCodeRequestParams})()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:263
+ [19] #invokelatest#2
+    @ .\essentials.jl:1055 [inlined]
+ [20] invokelatest(::Any)
+    @ Base .\essentials.jl:1052
+ [21] (::VSCodeServer.var"#64#65")()
+    @ VSCodeServer c:\Users\USUARIO\.vscode\extensions\julialang.language-julia-1.158.2\scripts\packages\VSCodeServer\src\eval.jl:34
+
+System State:
+Memory: 96.572 GiB / 127.946 GiB
+GPU Memory: 8.690 GiB / 9.999 GiB
+================================================================================

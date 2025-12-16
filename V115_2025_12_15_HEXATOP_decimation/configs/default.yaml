@@ -1,0 +1,170 @@
+# // # FILE: .\configs\default.yaml
+
+# ==============================================================================
+# HEXA FEM TOPOLOGY OPTIMIZATION CONFIGURATION
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. HARDWARE PROFILE
+# ------------------------------------------------------------------------------
+gpu_profile: "RTX"
+
+# ------------------------------------------------------------------------------
+# 2. RESTART CONFIGURATION
+# ------------------------------------------------------------------------------
+restart_configuration:
+  enable_restart: false
+  file_path: ""
+
+# ------------------------------------------------------------------------------
+# 3. GEOMETRY DEFINITION
+# ------------------------------------------------------------------------------
+geometry:
+  length_x: 60
+  length_y: 20
+  length_z: 20
+  target_elem_count: 300_000
+  
+  sphere1:
+    type: sphere
+    center: [12.51, 28.49, 50]
+    diameter: 8
+    stiffness_ratio: 0  
+  sphere2:
+    type: sphere
+    center: [60.38, -0.07, 50]
+    diameter: 4
+    stiffness_ratio: 10 
+  sphere3:
+    type: sphere
+    center: [34.29, 5, 50]
+    diameter: 4
+    stiffness_ratio: -10 
+      
+  box1:
+    type: box
+    center: [28, 15, 50]
+    size: [1, 2, 3] 
+    stiffness_ratio: 5
+      
+  box2:
+    type: box
+    center: [45.06, 8.95, 50]
+    size: [1, 4, 2]
+    stiffness_ratio: 0
+
+# ------------------------------------------------------------------------------
+# 4. BOUNDARY CONDITIONS
+# ------------------------------------------------------------------------------
+boundary_conditions:
+  - location: [0, ':', ':']
+    DoFs: [1, 2, 3]
+
+# ------------------------------------------------------------------------------
+# 5. EXTERNAL FORCES
+# ------------------------------------------------------------------------------
+external_forces:
+  - name: Y10
+    location: [100%, 0, 0]
+    F: [0, 10, 0]
+  - name: Z-10
+    location: [100%, 0, 50%]
+    F: [0, 0, -10]
+  - name: Y20
+    location: [100%, 0, 100%]
+    F: [0, 20, 0]
+  - name: Mid_Y20
+    location: [50%, 0, 50%]
+    F: [0, 15, 0]
+
+# ------------------------------------------------------------------------------
+# 6. MATERIAL PROPERTIES
+# ------------------------------------------------------------------------------
+material:
+  E: 1                  
+  nu: 0.3               
+  material_density: 0.001 
+  gravity_acceleration: 0.0 
+  delta_temperature: 0.0 
+
+# ------------------------------------------------------------------------------
+# 7. OPTIMIZATION SETTINGS
+# ------------------------------------------------------------------------------
+number_of_iterations: 40
+hard_stop_after_iteration: 100
+l1_stress_allowable: 1
+
+optimization_parameters:
+  # Method to update element densities after FEA solve.
+  # "soft" = Standard continuous variable (0.0 to 1.0). Creates gray, smooth transitions.
+  # "hard" = Forces elements to be either VOID (min_density) or SOLID (1.0).
+  density_update_method: "hard"
+
+  min_density: 0.0001
+  max_density_initial_add: 10
+  density_clamp_max: 1
+  final_density_threshold: 0.98
+
+  # Note: Since the filter is now applied to density, this ratio controls 
+  # the minimum member size features directly.
+  stress_regularization_ratio: 1.0
+
+  max_culling_ratio: 0.7
+
+  filter_R_init_perc: 1
+  filter_R_interm_perc: 0.5
+  filter_R_final_perc: 0.25 
+  filter_R_interm_iter_perc: 40
+
+# ------------------------------------------------------------------------------
+# 8. OUTPUT SETTINGS
+# ------------------------------------------------------------------------------
+output_settings:
+  export_frequency: 1
+  save_bin_frequency: 1 
+  save_STL_frequency: 1 
+  save_VTK_frequency: 5 
+  save_principal_stress_vectors: "no"
+  log_filename: simulation_log.txt
+  iso_surface_threshold: 0.01
+  stl_subdivision_level: 2
+  stl_smoothing_passes: 2 
+  stl_mesh_smoothing_iters: 6
+# New Parameter: Limits the number of cells written to the web .bin file.
+  # If active elements exceed this number, the output will be uniformly downsampled.
+  # Set to 0 to disable limit (write all active elements).
+  maximum_cells_in_binary_output: 25_000_000
+
+# New Parameter: Target triangle count for STL decimation (0 = disable decimation)
+  stl_target_triangle_count: 95000
+
+# ------------------------------------------------------------------------------
+# 9. SOLVER PARAMETERS
+# ------------------------------------------------------------------------------
+solver_parameters:
+  solver_type: gpu           
+  preconditioner: "multigrid"
+  
+  tolerance: 1.e-6 
+  
+  max_iterations: 30000 
+  diagonal_shift_factor: 1.e-8 
+
+  stagnation_tolerance: 1.0e-3
+  
+  max_shift_attempts: 5
+  shift_multiplier: 4.0
+  gpu_method: krylov        
+  krylov_solver: cg          
+  filter_tolerance: 1.0e-6  
+
+# ------------------------------------------------------------------------------
+# 10. GROWTH SETTINGS
+# ------------------------------------------------------------------------------
+growth_settings:
+  target_active_elements: 300_000
+  max_growth_rate: 1.25
+  nominal_refinement_threshold: 0.75
+  max_background_elements: 160_000_000
+  gpu_solver_safety_factor: 0.95
+  gpu_filter_safety_factor: 0.85
